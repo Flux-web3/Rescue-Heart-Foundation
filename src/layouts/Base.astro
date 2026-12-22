@@ -1,0 +1,106 @@
+---
+import '@fontsource-variable/besley';
+import '@fontsource-variable/commissioner';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { nav, site, whatsapp } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description = site.description, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+const url = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: site.name,
+  url: Astro.site,
+  slogan: site.tagline,
+  description: site.description,
+  telephone: site.phone.e164,
+  ...(site.email && { email: site.email }),
+  ...(site.address && { address: site.address }),
+};
+---
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#2a2259" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <Logo />
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav id="site-nav" aria-label="Main">
+          <ul>
+            {nav.map(({ label, href }) => (
+              <li><a href={href} aria-current={path === href ? 'page' : path.startsWith(href) ? 'true' : undefined}>{label}</a></li>
+            ))}
+            <li><a class="btn" href="/donate/" aria-current={path === '/donate/' ? 'page' : undefined}>Donate</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <Logo />
+          <p>{site.tagline}.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul>
+            {[...nav, { label: 'Donate', href: '/donate/' }].map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        </nav>
+        <address>
+          <a href={whatsapp()}>WhatsApp {site.phone.display}</a>
+          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+          {site.address && <span>{site.address}</span>}
+        </address>
+        <p class="legal">
+          © {new Date().getFullYear()} {site.name}{site.registrationNumber && `. Registration number ${site.registrationNumber}`}
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Without JavaScript the menu is simply always open.
+      document.documentElement.classList.add('js');
+      const button = document.querySelector<HTMLButtonElement>('.menu-button')!;
+      const setOpen = (open: boolean) => button.setAttribute('aria-expanded', String(open));
+      button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          button.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

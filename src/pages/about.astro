@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Testimonials from '../components/Testimonials.astro';
+---
+<Base title="About us" description="Who we are, what we believe and why Rescue Heart Africa Foundation serves people living in poverty.">
+  <PageHead title="About us" intro="We are a non-profit organisation working for a love-filled world and an Africa without extreme poverty." motifs={['heart', 'leaf', 'hand', 'rings']} />
+  <div class="section wrap facts">
+    <section>
+      <h2>Our vision</h2>
+      <p>A world where people living in poverty have access to food, clothing and education.</p>
+    </section>
+    <section>
+      <h2>Our mission</h2>
+      <p>
+        To invest in each person’s wellbeing, as God does, through counselling and by providing
+        for basic needs such as food, health and clothing.
+      </p>
+    </section>
+    <section>
+      <h2>Our faith</h2>
+      <p>
+        We believe God expects this of us all, and blesses those who give a helping hand.
+        It is why we share our time, talent and treasure with people who are poor, sick or forgotten.
+      </p>
+    </section>
+    <section>
+      <h2>Our approach</h2>
+      <p>
+        We host charity outreaches, run vocational and educational programmes, and provide
+        necessary resources in underprivileged areas. When we give, we empower both today’s
+        generation and the next.
+      </p>
+      <p><a class="more" href="/what-we-do/">See what we do</a></p>
+    </section>
+  </div>
+  <section class="section tint">
+    <div class="wrap">
+      <h2>What people say about us</h2>
+      <Testimonials />
+    </div>
+  </section>
+</Base>

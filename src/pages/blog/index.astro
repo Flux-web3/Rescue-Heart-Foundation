@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../data/posts';
+---
+<Base title="Blog" description="Articles on giving, compassion and caring for people in need.">
+  <PageHead title="Blog" intro="Thoughts on giving, compassion and caring for people in need." motifs={['book', 'waves', 'leaf', 'heart']} />
+  <section class="section wrap">
+    <h2 class="sr-only">All articles</h2>
+    <PostList posts={await getPosts()} />
+  </section>
+</Base>

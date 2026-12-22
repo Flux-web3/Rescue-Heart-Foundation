@@ -1,0 +1,104 @@
+---
+/**
+ * A piece of cloth in the manner of adire, the indigo resist-dyed textile of
+ * south-west Nigeria: a grid of squares, each holding one drawn motif.
+ * `rows` is a grid of motif names, e.g. [['bowl', 'rings'], ['leaf', 'heart']].
+ */
+export type Motif =
+  | 'bowl' | 'shirt' | 'heart' | 'talk' | 'book' | 'hand'
+  | 'rings' | 'leaf' | 'lattice' | 'sun' | 'waves';
+
+interface Props {
+  rows: Motif[][];
+  class?: string;
+}
+const { rows, class: className } = Astro.props;
+const dyes = ['#2a2259', '#3d3270', '#1f1945', '#17697b'];
+const w = rows[0].length * 100;
+const h = rows.length * 100;
+
+const heart = 'M50 78 C20 56 20 28 37 28 C45 28 50 35 50 40 C50 35 55 28 63 28 C80 28 80 56 50 78Z';
+const spokes = Array.from({ length: 16 }, (_, i) => (i * 360) / 16);
+const dots = [14, 26, 38, 50, 62, 74, 86];
+---
+
+<svg class:list={['cloth', className]} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="none" stroke="#e4e9f8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    {rows.map((row, y) => row.map((motif, x) => (
+      <g transform={`translate(${x * 100} ${y * 100})`}>
+        <rect width="100.5" height="100.5" fill={dyes[(x * 3 + y * 2 + (x * y) % 3) % dyes.length]} stroke="none" />
+        <rect x="6" y="6" width="88" height="88" stroke-width="1.4" stroke-dasharray="0.1 4.4" />
+
+        {motif === 'bowl' && (
+          <>
+            <path d="M18 50H82C82 70 68 80 50 80S18 70 18 50Z" />
+            <path d="M25 58H75M30 66H70M39 73H61" stroke-dasharray="0.1 5" />
+            <path d="M36 42C31 36 41 31 36 24M50 42C45 36 55 31 50 24M64 42C59 36 69 31 64 24" />
+          </>
+        )}
+        {motif === 'shirt' && (
+          <>
+            <path d="M38 22L16 34L23 50L31 46V80H69V46L77 50L84 34L62 22C58 31 42 31 38 22Z" />
+            <path d="M50 36V58M43 41V54M57 41V54" />
+            <path d="M37 66H63M37 73H63" stroke-dasharray="0.1 5" />
+          </>
+        )}
+        {motif === 'heart' && (
+          <>
+            <path d={heart} transform="translate(-9 -9.5) scale(1.18)" />
+            <path d={heart} transform="translate(9 9) scale(.82)" />
+            <path d={heart} transform="translate(28 27) scale(.44)" fill="#e4e9f8" />
+          </>
+        )}
+        {motif === 'talk' && (
+          <>
+            <path d="M18 22H64V50H38L27 60V50H18Z" />
+            <path d="M72 38H82V68H73V78L62 68H44V58" />
+            <path d="M28 32H55M28 40H47" stroke-dasharray="0.1 5" />
+          </>
+        )}
+        {motif === 'book' && (
+          <>
+            <path d="M50 32C40 23 26 23 16 26V72C26 69 40 69 50 78C60 69 74 69 84 72V26C74 23 60 23 50 32ZM50 32V78" />
+            <path d="M24 37C31 35 37 37 43 41M24 47C31 45 37 47 43 51M24 57C31 55 37 57 43 61M76 37C69 35 63 37 57 41M76 47C69 45 63 47 57 51M76 57C69 55 63 57 57 61" />
+          </>
+        )}
+        {motif === 'hand' && (
+          <>
+            <path d="M34 82V62L21 47C17 41 24 36 29 41L36 48V25C36 18 45 18 45 25V20C45 13 54 13 54 20V25C54 18 63 18 63 25V33C63 27 72 27 72 33V58C72 68 66 70 66 82Z" />
+            <path d="M45 25V44M54 25V44M63 33V46" />
+            <circle cx="53" cy="60" r="7" /><circle cx="53" cy="60" r="1.2" />
+          </>
+        )}
+        {motif === 'rings' && [6, 14, 22, 30, 37].map((r, i) => (
+          <circle cx="50" cy="50" r={r} stroke-dasharray={i % 2 ? '0.1 5' : undefined} />
+        ))}
+        {motif === 'leaf' && (
+          <>
+            <path d="M50 86V46" />
+            {[-100, -50, 0, 50, 100].map((a) => (
+              <g transform={`rotate(${a} 50 50)`}>
+                <path d="M50 50C40 38 43 24 50 14C57 24 60 38 50 50ZM50 44V24" />
+              </g>
+            ))}
+          </>
+        )}
+        {motif === 'lattice' && (
+          <>
+            <path d="M14 50L50 14L86 50L50 86ZM32 32L68 68M68 32L32 68M14 14L32 32M86 14L68 32M14 86L32 68M86 86L68 68" />
+            {[[50, 32], [32, 50], [68, 50], [50, 68]].map(([cx, cy]) => <circle cx={cx} cy={cy} r="3" fill="#e4e9f8" stroke="none" />)}
+          </>
+        )}
+        {motif === 'sun' && (
+          <>
+            <circle cx="50" cy="50" r="13" /><circle cx="50" cy="50" r="5" fill="#e4e9f8" />
+            {spokes.map((a, i) => <path d={i % 2 ? 'M50 31V24' : 'M50 31V14'} transform={`rotate(${a} 50 50)`} />)}
+          </>
+        )}
+        {motif === 'waves' && dots.map((dy, i) => (
+          <path d={`M14 ${dy}q9 -9 18 0t18 0t18 0t18 0`} stroke-dasharray={i % 2 ? '0.1 5' : undefined} />
+        ))}
+      </g>
+    )))}
+  </g>
+</svg>

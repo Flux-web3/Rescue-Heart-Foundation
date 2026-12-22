@@ -1,0 +1,38 @@
+---
+import { site } from '../data/site';
+const { bank } = site;
+---
+<div class="bank">
+  <dl>
+    <div class="bank-number">
+      <dt>Account number</dt>
+      <dd>{bank.accountNumber}</dd>
+    </div>
+    <div><dt>Bank</dt><dd>{bank.name}</dd></div>
+    <div><dt>Account name</dt><dd>{bank.accountName}</dd></div>
+  </dl>
+  <button class="btn btn-light" type="button" data-copy={bank.accountNumber} hidden>Copy account number</button>
+  <span class="sr-only" role="status"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    if (!navigator.clipboard) return;
+    button.hidden = false;
+    const label = button.textContent;
+    const status = button.nextElementSibling!;
+    button.addEventListener('click', async () => {
+      let message = 'Account number copied';
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+      } catch {
+        message = 'Select the number to copy it';
+      }
+      button.textContent = status.textContent = message;
+      setTimeout(() => {
+        button.textContent = label;
+        status.textContent = '';
+      }, 2500);
+    });
+  });
+</script>

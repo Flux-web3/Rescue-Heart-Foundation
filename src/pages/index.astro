@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import BankDetails from '../components/BankDetails.astro';
+import Cloth from '../components/Cloth.astro';
+import Needs from '../components/Needs.astro';
+import PostList from '../components/PostList.astro';
+import Testimonials from '../components/Testimonials.astro';
+import WaysToGive from '../components/WaysToGive.astro';
+import { getPosts } from '../data/posts';
+const posts = (await getPosts()).slice(0, 2);
+---
+<Base>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Africa without extreme poverty</h1>
+      <p class="lede">
+        We share our time, talent and treasure with people who are poor, sick or forgotten,
+        and work with others to build them a better future.
+      </p>
+      <p class="actions">
+        <a class="btn" href="/donate/">Donate</a>
+        <a class="btn btn-line" href="/get-involved/">Volunteer with us</a>
+      </p>
+    </div>
+    <Cloth rows={[
+      ['rings', 'bowl', 'lattice', 'hand'],
+      ['shirt', 'leaf', 'heart', 'waves'],
+      ['sun', 'book', 'rings', 'talk'],
+      ['heart', 'lattice', 'hand', 'leaf'],
+    ]} />
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>Meeting basic needs, one person at a time</h2>
+      <p>
+        We believe in a world where people living in poverty have food, clothing and education.
+        We work towards it through charity outreaches, vocational and educational programmes,
+        and by bringing resources to underprivileged areas.
+      </p>
+    </div>
+    <Needs />
+    <p><a class="more" href="/what-we-do/">See what we do</a></p>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <h2>Give your time, talent or treasure</h2>
+      <WaysToGive />
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>What people say about us</h2>
+    <Testimonials />
+  </section>
+
+  <section class="section dark">
+    <div class="wrap split">
+      <div>
+        <h2>Raise your helping hand</h2>
+        <p>
+          There is always more need than we have funds, supplies and volunteers to meet.
+          You can give today by bank transfer.
+        </p>
+        <p><a class="more" href="/donate/">Other ways to donate</a></p>
+      </div>
+      <BankDetails />
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>From the blog</h2>
+    <PostList posts={posts} />
+  </section>
+</Base>

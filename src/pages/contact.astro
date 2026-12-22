@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, whatsapp } from '../data/site';
+---
+<Base title="Contact" description="Contact Rescue Heart Africa Foundation by WhatsApp or phone.">
+  <PageHead title="Contact us" intro="Ask a question, offer help, or tell us about someone who needs it." motifs={['talk', 'lattice', 'sun', 'hand']} />
+  <div class="section wrap split">
+    <section>
+      <h2>Reach us directly</h2>
+      <dl class="contact">
+        <div><dt>WhatsApp</dt><dd><a href={whatsapp()}>{site.phone.display}</a></dd></div>
+        <div><dt>Phone</dt><dd><a href={`tel:${site.phone.e164}`}>{site.phone.display}</a></dd></div>
+        {site.email && <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>}
+        {site.address && <div><dt>Address</dt><dd>{site.address}</dd></div>}
+      </dl>
+    </section>
+    <section>
+      <h2>Write a message</h2>
+      <!-- With JavaScript off, this still opens WhatsApp with the message text. -->
+      <form action={whatsapp()} method="get" id="message-form">
+        <label>Your name <input type="text" autocomplete="name" data-field="name" /></label>
+        <label>
+          What is it about?
+          <select data-field="topic">
+            <option>General question</option>
+            <option>Volunteering</option>
+            <option>Donating</option>
+            <option>Scholarships</option>
+            <option>Asking for help</option>
+          </select>
+        </label>
+        <label>Message <textarea name="text" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Continue in WhatsApp</button>
+        <p class="hint">This opens WhatsApp with your message ready to send. Nothing is stored on this website.</p>
+      </form>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#message-form')!;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = form.querySelector<HTMLInputElement>('[data-field=name]')!.value.trim();
+    const topic = form.querySelector<HTMLSelectElement>('[data-field=topic]')!.value;
+    const text = form.querySelector('textarea')!.value.trim();
+    const message = [`Subject: ${topic}`, text, name].filter(Boolean).join('\n\n');
+    location.href = `${form.action}?text=${encodeURIComponent(message)}`;
+  });
+</script>

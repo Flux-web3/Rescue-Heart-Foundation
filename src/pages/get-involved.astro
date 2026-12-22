@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { whatsapp } from '../data/site';
+---
+<Base title="Get involved" description="Volunteer, give a scholarship or donate items to Rescue Heart Africa Foundation.">
+  <PageHead title="Get involved" intro="There is always more need than we have volunteers, supplies and funds to meet. Here is how you can help." motifs={['hand', 'rings', 'talk', 'waves']} />
+  <div class="section wrap facts">
+    <section id="volunteer">
+      <h2>Become a volunteer</h2>
+      <p>
+        Join a group of change-makers working to improve the lives of people who are poor or vulnerable.
+        Send us a message and tell us your name, where you are and how you would like to help.
+      </p>
+      <p><a class="btn" href={whatsapp('Hello, I would like to volunteer with Rescue Heart Africa Foundation. My name is ')}>Volunteer on WhatsApp</a></p>
+    </section>
+    <section id="scholarship">
+      <h2>Give a scholarship</h2>
+      <p>
+        Your gift helps equip young people and families in need with resources, training and education.
+        Talk to us about what you would like to support.
+      </p>
+      <p><a class="btn" href={whatsapp('Hello, I would like to give a scholarship through Rescue Heart Africa Foundation.')}>Ask about scholarships</a></p>
+    </section>
+    <section id="donate">
+      <h2>Donate money or items</h2>
+      <p>We accept cash, cheques, clothes and other charity donations.</p>
+      <p><a class="btn" href="/donate/">See how to donate</a></p>
+    </section>
+  </div>
+</Base>

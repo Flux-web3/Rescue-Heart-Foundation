@@ -1,0 +1,12 @@
+---
+import Cloth, { type Motif } from './Cloth.astro';
+interface Props { title: string; intro?: string; motifs: Motif[] }
+const { title, intro, motifs } = Astro.props;
+---
+<div class="page-head">
+  <div class="wrap">
+    <h1>{title}</h1>
+    {intro && <p class="lede">{intro}</p>}
+  </div>
+  <Cloth rows={[motifs]} />
+</div>

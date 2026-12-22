@@ -1,0 +1,11 @@
+---
+import { testimonials } from '../data/site';
+---
+<div class="quotes">
+  {testimonials.map(({ quote, name }) => (
+    <figure>
+      <blockquote><p>“{quote}”</p></blockquote>
+      <figcaption>{name}</figcaption>
+    </figure>
+  ))}
+</div>

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Needs from '../components/Needs.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base title="What we do" description="Charity outreaches, education and vocational programmes, and scholarships from Rescue Heart Africa Foundation.">
+  <PageHead title="What we do" intro="We help people with their immediate needs, and with the education and skills to move forward." motifs={['bowl', 'sun', 'book', 'lattice']} />
+  <section class="section wrap">
+    <h2>The needs we meet</h2>
+    <Needs />
+  </section>
+  <section class="section tint">
+    <div class="wrap">
+      <h2>How we work</h2>
+      <div class="facts">
+        <section>
+          <h3>Charity outreaches</h3>
+          <p>
+            We visit people where they are and bring what they need. One of our volunteers,
+            Dr Ngozi Otuonye, joined us on a visit to children with special needs in Sagamu, Ogun State.
+          </p>
+        </section>
+        <section>
+          <h3>Educational and vocational programmes</h3>
+          <p>Learning and practical training for people in underprivileged areas, so that they can support themselves.</p>
+        </section>
+        <section>
+          <h3>Scholarships</h3>
+          <p>
+            Donors can fund a scholarship to give young people and families in need the resources,
+            training and education for a brighter future.
+          </p>
+          <p><a class="more" href="/get-involved/#scholarship">Give a scholarship</a></p>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>

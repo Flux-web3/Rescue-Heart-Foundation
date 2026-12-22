@@ -1,0 +1,13 @@
+---
+import Cloth from './Cloth.astro';
+import { needs } from '../data/site';
+---
+<ul class="needs">
+  {needs.map(({ motif, title, text }) => (
+    <li>
+      <Cloth rows={[[motif]]} />
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </li>
+  ))}
+</ul>
